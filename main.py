@@ -96,11 +96,20 @@ while True:
                 service_the_patient_wants = input("Enter service name to add (or type 'done' to finish): ")
                 if service_the_patient_wants.lower() == 'done':
                     break
-                elif service_the_patient_wants in services:
-                    selected.append(service_the_patient_wants)
-                    total += services[service_the_patient_wants]  
                 else:
-                    print("Invalid service. Please try again.")
+                    # Find matching service (case-insensitive)
+                    matching_service = None
+                    for service_name in services:
+                        if service_name.lower() == service_the_patient_wants.lower():
+                            matching_service = service_name
+                            break
+                    
+                    if matching_service:
+                        selected.append(matching_service)
+                        total += services[matching_service]
+                        print(f"Added {matching_service} - £{services[matching_service]}")
+                    else:
+                        print("Invalid service. Please try again.")
 
             
             bill = (name, selected, total)
@@ -115,13 +124,17 @@ while True:
         print("\n Patient not found.\n")
 
   elif choice == "5":
-    symptoms_set = set()  
+    if not patients:
+      print("\n📭 No patients registered yet.\n")
+    else:
+      symptoms_set = set()  
 
-    for p in patients:
-      symptoms_set.add(p[2].lower())  
-      print("\n Unique Symptoms Registered:")
-    for s in symptoms_set:
-      print("-", s.capitalize())  
+      for p in patients:
+        symptoms_set.add(p[2].lower())  
+      
+      print("\n📋 Unique Symptoms Registered:")
+      for s in symptoms_set:
+        print("-", s.capitalize())  
       print()
   
   elif choice == "6":

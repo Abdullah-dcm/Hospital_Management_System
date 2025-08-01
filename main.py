@@ -7,12 +7,12 @@ bills = []
 # Step 2: Create a dictionary for health issues mapping to respective doctors
 
 doctors = {
-  "fever": "Dr. Arif (General Physician)",
+  "fever": "Dr. Hamza (General Physician)",
   "cold": "Dr. Baber (General Physician)", 
-  "heart": "Dr. Malik (Cardiologist)",
-  "bones": "Dr. Hira (Orthopedic)",
-  "skin": "Dr. Zara (Dermatologist)",
-  "eye": "Dr. Kamal (Ophthalmologist)"
+  "heart": "Dr. Jhon (Cardiologist)",
+  "bones": "Dr. Abdullah (Orthopedic)",
+  "skin": "Dr. Aminah (Dermatologist)",
+  "eye": "Dr. Khuram (Ophthalmologist)"
 }
 
 # Step 3: Create a dictionary for services and respective cost
@@ -56,11 +56,11 @@ while True:
     patients.append(patient)
 
   elif choice == "2":
-    if not patients:  # Check if list is empty
+    if not patients:  
       print("\n📭 No patients registered yet.\n")
     else:
       print("\n🧾 List of Registered Patients:")
-      for p in patients:  # Loop through each patient
+      for p in patients:  
         print(f"Name of patient: {p[0]} | Age of patient: {p[1]} | Symptom of patient: {p[2]} | Doctor assigned to patient: {p[3]}")
     print()
 
@@ -83,35 +83,60 @@ while True:
     found = False
 
     for p in patients:
-        if p[0].lower() == name.lower():  # Find the patient
+        if p[0].lower() == name.lower(): 
             found = True
             print("\nAvailable Services:")
             for s, price in services.items():
-                print(f"- {s}: Rs.{price}")
+                print(f"- {s}: £{price}")
 
-            selected = []  # Shopping cart for services
-            total = 0      # Running total
+            selected = [] 
+            total = 0      
 
-            while True:  # Keep adding services until done
-                s = input("Enter service name to add (or type 'done' to finish): ")
-                if s.lower() == 'done':
+            while True:  
+                service_the_patient_wants = input("Enter service name to add (or type 'done' to finish): ")
+                if service_the_patient_wants.lower() == 'done':
                     break
-                elif s in services:
-                    selected.append(s)
-                    total += services[s]  # Add to total
+                elif service_the_patient_wants in services:
+                    selected.append(service_the_patient_wants)
+                    total += services[service_the_patient_wants]  
                 else:
                     print("Invalid service. Please try again.")
 
-            # Create and save the bill
+            
             bill = (name, selected, total)
             bills.append(bill)
 
-            print(f"\n💰 Bill for {name}:")
+            print(f"\n Bill for {name}:")
             print("Services:", ", ".join(selected))
-            print("Total: Rs.", total)
+            print("Total: £", total)
             print()
 
     if not found:
-        print("\n❌ Patient not found.\n")
+        print("\n Patient not found.\n")
+
+  elif choice == "5":
+    symptoms_set = set()  
+
+    for p in patients:
+      symptoms_set.add(p[2].lower())  
+      print("\n Unique Symptoms Registered:")
+    for s in symptoms_set:
+      print("-", s.capitalize())  
+      print()
+  
+  elif choice == "6":
+    print("\n Thanks for using our Hospital System.\n")
+    break 
+  else:
+      print("\n Invalid choice. Please enter a number between 1-6.\n")
+
+
+
+
+
+
+
+
+
 
 

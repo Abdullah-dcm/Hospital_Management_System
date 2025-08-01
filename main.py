@@ -71,47 +71,47 @@ while True:
     print("\n🔍 Search Results:")
 
     for p in patients:
-      if key in p[2].lower() or key in p[3].lower():
-          print(f"Name of patient: {p[0]} | Age of patient: {p[1]} | Symptom of patient: {p[2]} | Doctor assigned to patient: {p[3]}")
-          found = True
+        if key in p[2].lower() or key in p[3].lower():
+            print(f"Name of patient: {p[0]} | Age of patient: {p[1]} | Symptom of patient: {p[2]} | Doctor assigned to patient: {p[3]}")
+            found = True
 
-      if not found:
-          print("No matching patients found.")
-          print()
+    if not found:
+        print("No matching patients found.")
+    print()
   elif choice == "4":
     name = input("Enter patient name for billing: ")
     found = False
 
-  for p in patients:
-      if p[0].lower() == name.lower():  # Find the patient
-          found = True
-          print("\nAvailable Services:")
-          for s, price in services.items():
-              print(f"- {s}: Rs.{price}")
+    for p in patients:
+        if p[0].lower() == name.lower():  # Find the patient
+            found = True
+            print("\nAvailable Services:")
+            for s, price in services.items():
+                print(f"- {s}: Rs.{price}")
 
-          selected = []  # Shopping cart for services
-          total = 0      # Running total
+            selected = []  # Shopping cart for services
+            total = 0      # Running total
 
-          while True:  # Keep adding services until done
-              s = input("Enter service name to add (or type 'done' to finish): ")
-              if s.lower() == 'done':
-                  break
-              elif s in services:
-                  selected.append(s)
-                  total += services[s]  # Add to total
-              else:
-                  print("Invalid service. Please try again.")
+            while True:  # Keep adding services until done
+                s = input("Enter service name to add (or type 'done' to finish): ")
+                if s.lower() == 'done':
+                    break
+                elif s in services:
+                    selected.append(s)
+                    total += services[s]  # Add to total
+                else:
+                    print("Invalid service. Please try again.")
 
-          # Create and save the bill
-          bill = (name, selected, total)
-          bills.append(bill)
+            # Create and save the bill
+            bill = (name, selected, total)
+            bills.append(bill)
 
-          print(f"\n💰 Bill for {name}:")
-          print("Services:", ", ".join(selected))
-          print("Total: Rs.", total)
-          print()
+            print(f"\n💰 Bill for {name}:")
+            print("Services:", ", ".join(selected))
+            print("Total: Rs.", total)
+            print()
 
-  if not found:
-      print("\n❌ Patient not found.\n")
+    if not found:
+        print("\n❌ Patient not found.\n")
 
 
